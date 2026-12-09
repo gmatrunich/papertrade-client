@@ -54,7 +54,7 @@ def test_preview_never_uses_the_given_nonce():
 def test_live_relayer_vectors_verify_with_our_encoding():
     """Signed intents taken from real BatchExecutor transactions on HyperEVM."""
     vectors = json.loads(VECTORS.read_text())
-    assert {"OpenPosition", "Close", "RegisterSessionKey", "WithdrawToCore"} <= vectors.keys()
+    assert {"OpenPosition", "Close", "RegisterSessionKey", "WithdrawToCore", "DistributeWithCap"} <= vectors.keys()
     for primary_type, items in vectors.items():
         for item in items:
             call = onchain.BatchCall(item["target"], bytes.fromhex(item["data"][2:]), item["intentId"])

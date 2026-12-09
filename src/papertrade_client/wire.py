@@ -153,6 +153,7 @@ TRADING_STATE_KEYS = frozenset(
         "maximumLeverage",
         "minimumLeverage",
         "accountOiCapRaw",
+        "gasCharge",  # {"overhead": 47500, "markupBps": 1000} on 2026-12-09; semantics undocumented, so unused
     }
 )
 
@@ -341,6 +342,8 @@ ACCOUNT_KEYS = frozenset(
         "operations",
         "openPositions",
         "oiCaps",
+        "payGasEnabled",  # pay-gas-in-USD settings, seen 2026-12-08; unused
+        "payGasMaxUsdRaw",
         "recentNonces",  # {"session": ..., "paper": ...}: seen on empty accounts as nulls; semantics undocumented, so unused
     }
 )
@@ -414,7 +417,16 @@ def _state_fields(frame: dict[str, Any]) -> dict[str, Any]:
     return out
 
 
-_SNAPSHOT_REQUIRED = ACCOUNT_KEYS - {"walletRevision", "queueRevision", "queueNodeCount", "paper", "oiCaps", "recentNonces"}
+_SNAPSHOT_REQUIRED = ACCOUNT_KEYS - {
+    "walletRevision",
+    "queueRevision",
+    "queueNodeCount",
+    "paper",
+    "oiCaps",
+    "recentNonces",
+    "payGasEnabled",
+    "payGasMaxUsdRaw",
+}
 
 
 def parse_account_snapshot(frame: dict[str, Any]) -> AccountState:

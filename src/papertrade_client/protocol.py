@@ -56,6 +56,9 @@ INTENT_TYPES: dict[str, tuple[Field, ...]] = {
     "Unstake": (("user", "address"), ("amount", "uint256"), ("nonce", "uint256"), ("deadline", "uint64")),
     "Claim": (("user", "address"), ("nonce", "uint256"), ("deadline", "uint64")),
     "Distribute": (("user", "address"), ("nonce", "uint256"), ("deadline", "uint64")),
+    # Seen in live BatchExecutor calls on PaperStaking (2026-12-09); signed under the PaperStaking domain. Verified
+    # for decoding and conformance only: the relayer's action name is unknown, so there is no entry in ACTIONS.
+    "DistributeWithCap": (("user", "address"), ("maxLpAmount", "uint256"), ("nonce", "uint256"), ("deadline", "uint64")),
     "CancelIntent": (("user", "address"), ("intentId", "bytes32"), ("deadline", "uint256")),
 }
 
@@ -96,6 +99,10 @@ UNSUPPORTED_TYPES: dict[str, tuple[Field, ...]] = {
         ("nonce", "uint256"),
         ("deadline", "uint64"),
     ),
+    # Gas-payment settings, signed under the new "PaperTrade Intent PayGas" domain (no contract address in the
+    # bundle, no live call seen).
+    "PayGasIntent": (("user", "address"), ("intentId", "bytes32"), ("deadline", "uint256")),
+    "SetPayGasMax": (("user", "address"), ("maxUsdRaw", "uint256"), ("deadline", "uint256")),
 }
 
 # The relayer's name for each intent type.
@@ -145,6 +152,7 @@ DOMAIN_FOR: dict[str, Domain] = {
     "Unstake": PAPER_STAKING_DOMAIN,
     "Claim": PAPER_STAKING_DOMAIN,
     "Distribute": PAPER_STAKING_DOMAIN,
+    "DistributeWithCap": PAPER_STAKING_DOMAIN,
     "CancelIntent": CANCELLATION_DOMAIN,
 }
 

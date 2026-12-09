@@ -14,6 +14,8 @@
       "openPositions",
       "operations",
       "paper",
+      "payGasEnabled",
+      "payGasMaxUsdRaw",
       "queueNodeCount",
       "queueRevision",
       "queued",
@@ -23,7 +25,7 @@
     ]
   },
   "bundle": {
-    "build_id": "8f9353a851bb",
+    "build_id": "43bbd5608aa0",
     "deployment": {
       "addresses": {
         "depositProxyFactory": "0x1629b7d46bef6e13ff754174fc9f32dea309b38f",
@@ -61,12 +63,12 @@
         "String",
         "1"
       ],
-      "paperGames": [
-        "PaperGames",
-        "1"
-      ],
       "paperStaking": [
         "PaperStaking",
+        "1"
+      ],
+      "payGas": [
+        "PaperTrade Intent PayGas",
         "1"
       ]
     }
@@ -76,10 +78,10 @@
     "latest_contract_set": 2
   },
   "implementations": {
-    "batchExecutor": "0xd334f2fd8040e81dece418a10a17763764e0d1cc",
+    "batchExecutor": "0x2e64c424670af3f041648215b2b4debd7bcb51ce",
     "depositProxyFactory": "0x8f22a73a23a2de0dbfdf6729f4d8c07dbdc69cf0",
-    "exchange": "0x4e2adafc40c734e9a8f96458b83ad62ad2b8a964",
-    "paperStaking": "0x5051436b7f103b195821b3c5678b0850529739b2",
+    "exchange": "0x476bf18161bc5d5ef6b64fa58d2563883eb3fc50",
+    "paperStaking": "0xff6be317a7dc7ac8f6016b2ee9031f6109db339d",
     "paperToken": "0x433bd418ec92818a960585f4d5fae563e735bb4a",
     "sessionKeyManager": "0x0a2db5c7614b714fd9ec12b29bff3b4f4c545d82"
   },
@@ -89,6 +91,7 @@
       "accRewardPerShareRaw",
       "accountOiCapRaw",
       "exchange",
+      "gasCharge",
       "indexedThroughBlock",
       "instruments",
       "intakeControls",
