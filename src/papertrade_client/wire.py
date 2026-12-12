@@ -154,6 +154,12 @@ TRADING_STATE_KEYS = frozenset(
         "minimumLeverage",
         "accountOiCapRaw",
         "gasCharge",  # {"overhead": 47500, "markupBps": 1000} on 2026-12-09; semantics undocumented, so unused
+        # Seen 2026-12-12 and unused. instrumentMeta/payoutCurves restate the curves the client already pins from the
+        # bundle (checked equal); rwaPool and seedRaise belong to the unreleased RWA pool and seed raise.
+        "instrumentMeta",
+        "payoutCurves",
+        "rwaPool",
+        "seedRaise",
     }
 )
 
@@ -344,6 +350,8 @@ ACCOUNT_KEYS = frozenset(
         "oiCaps",
         "payGasEnabled",  # pay-gas-in-USD settings, seen 2026-12-08; unused
         "payGasMaxUsdRaw",
+        "rwaQueue",  # seen 2026-12-12 with the RWA pool; unused
+        "seedAccount",  # seen 2026-12-12 with the seed raise; unused
         "recentNonces",  # {"session": ..., "paper": ...}: seen on empty accounts as nulls; semantics undocumented, so unused
     }
 )
@@ -426,6 +434,8 @@ _SNAPSHOT_REQUIRED = ACCOUNT_KEYS - {
     "recentNonces",
     "payGasEnabled",
     "payGasMaxUsdRaw",
+    "rwaQueue",
+    "seedAccount",
 }
 
 

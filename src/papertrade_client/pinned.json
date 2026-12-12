@@ -20,12 +20,14 @@
       "queueRevision",
       "queued",
       "recentNonces",
+      "rwaQueue",
+      "seedAccount",
       "sessionKeys",
       "walletRevision"
     ]
   },
   "bundle": {
-    "build_id": "43bbd5608aa0",
+    "build_id": "924406b198be",
     "deployment": {
       "addresses": {
         "depositProxyFactory": "0x1629b7d46bef6e13ff754174fc9f32dea309b38f",
@@ -78,9 +80,9 @@
     "latest_contract_set": 2
   },
   "implementations": {
-    "batchExecutor": "0x2e64c424670af3f041648215b2b4debd7bcb51ce",
+    "batchExecutor": "0x9cc04a3a183b6219c13671dbb57b9703ddc97c0f",
     "depositProxyFactory": "0x8f22a73a23a2de0dbfdf6729f4d8c07dbdc69cf0",
-    "exchange": "0x476bf18161bc5d5ef6b64fa58d2563883eb3fc50",
+    "exchange": "0xf5c13cedd5088dffbe4c27dc87e864b8d6a8587d",
     "paperStaking": "0xff6be317a7dc7ac8f6016b2ee9031f6109db339d",
     "paperToken": "0x433bd418ec92818a960585f4d5fae563e735bb4a",
     "sessionKeyManager": "0x0a2db5c7614b714fd9ec12b29bff3b4f4c545d82"
@@ -93,6 +95,7 @@
       "exchange",
       "gasCharge",
       "indexedThroughBlock",
+      "instrumentMeta",
       "instruments",
       "intakeControls",
       "maximumLeverage",
@@ -100,7 +103,10 @@
       "minimumOpenNotionalRaw",
       "minimumTradeSizeRaw",
       "offHours",
+      "payoutCurves",
+      "rwaPool",
       "schemaVersion",
+      "seedRaise",
       "tradingPaused",
       "winFeeRateRaw"
     ],

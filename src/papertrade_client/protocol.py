@@ -103,6 +103,9 @@ UNSUPPORTED_TYPES: dict[str, tuple[Field, ...]] = {
     # bundle, no live call seen).
     "PayGasIntent": (("user", "address"), ("intentId", "bytes32"), ("deadline", "uint256")),
     "SetPayGasMax": (("user", "address"), ("maxUsdRaw", "uint256"), ("deadline", "uint256")),
+    # Seed raise (seen 2026-12-12): no domain assigned in the bundle and no live call seen.
+    "SeedContribute": (("user", "address"), ("amount", "uint256"), ("nonce", "uint256"), ("deadline", "uint64")),
+    "SeedWithdraw": (("user", "address"), ("amount", "uint256"), ("nonce", "uint256"), ("deadline", "uint64")),
 }
 
 # The relayer's name for each intent type.

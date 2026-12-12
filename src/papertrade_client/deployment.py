@@ -17,8 +17,8 @@ HYPERLIQUID_INFO_URL = "https://api.hyperliquid.xyz/info"
 
 # Proxies are the addresses to call; implementations are what the proxies run.
 EXCHANGE = "0x6cd5661646289fb6e65ea5c032310fded797d0a2"
-# Upgraded on 2026-11-12 (timelock batch 0xa3b9cb48…) and again by 2026-12-06 (tx not identified); bundle exchangeNext lags.
-EXCHANGE_IMPLEMENTATION = "0x476bf18161bc5d5ef6b64fa58d2563883eb3fc50"
+# Upgraded on 2026-11-12 (timelock batch 0xa3b9cb48…), by 2026-12-06 and again by 2026-12-12 (txs not identified); bundle exchangeNext lags.
+EXCHANGE_IMPLEMENTATION = "0xf5c13cedd5088dffbe4c27dc87e864b8d6a8587d"
 BATCH_EXECUTOR = "0x233ff29b239abc1d7748605da9b205c3e008626e"
 SESSION_KEY_MANAGER = "0x8326eb8896e358717f10502ec73ce8d28e37b108"
 BUILDER_REGISTRY = "0xfdc6550436dd75ce8a0b145f935b7d3a64f53248"
