@@ -56,7 +56,56 @@ INTENT_TYPES: dict[str, tuple[Field, ...]] = {
     "Unstake": (("user", "address"), ("amount", "uint256"), ("nonce", "uint256"), ("deadline", "uint64")),
     "Claim": (("user", "address"), ("nonce", "uint256"), ("deadline", "uint64")),
     "Distribute": (("user", "address"), ("nonce", "uint256"), ("deadline", "uint64")),
+    # Seen in live BatchExecutor calls on PaperStaking (2026-12-09); signed under the PaperStaking domain. Verified
+    # for decoding and conformance only: the relayer's action name is unknown, so there is no entry in ACTIONS.
+    "DistributeWithCap": (("user", "address"), ("maxLpAmount", "uint256"), ("nonce", "uint256"), ("deadline", "uint64")),
     "CancelIntent": (("user", "address"), ("intentId", "bytes32"), ("deadline", "uint256")),
+}
+
+# Types the frontend bundle defines that this client deliberately does not implement: the "paperGames" product
+# (its deployment address is still null in the bundle) and StakeDebit (no domain assigned in the bundle, never seen
+# in a BatchExecutor call). There is no signing, domain or action mapping for them. The drift monitor tracks
+# their fields so a change shows up, but they are not reported as new.
+UNSUPPORTED_TYPES: dict[str, tuple[Field, ...]] = {
+    "StakeDebit": (
+        ("user", "address"),
+        ("listed", "address"),
+        ("amount", "uint256"),
+        ("terms", "bytes32"),
+        ("nonce", "uint256"),
+        ("deadline", "uint64"),
+    ),
+    "GameSession": (("key", "address"), ("expiry", "uint64")),
+    "GameBet": (
+        ("session", "uint32"),
+        ("game", "uint16"),
+        ("round", "uint32"),
+        ("size", "uint48"),
+        ("number", "uint48"),
+    ),
+    "GameEnd": (("session", "uint32"),),
+    "GameClose": (("session", "uint32"), ("finalBalance", "uint256"), ("list", "bytes")),
+    "GameRollover": (
+        ("session", "uint32"),
+        ("finalBalance", "uint256"),
+        ("withdraw", "uint256"),
+        ("nextKey", "address"),
+        ("nextExpiry", "uint64"),
+        ("list", "bytes"),
+    ),
+    "SetPayGas": (
+        ("user", "address"),
+        ("enabled", "bool"),
+        ("nonce", "uint256"),
+        ("deadline", "uint64"),
+    ),
+    # Gas-payment settings, signed under the new "PaperTrade Intent PayGas" domain (no contract address in the
+    # bundle, no live call seen).
+    "PayGasIntent": (("user", "address"), ("intentId", "bytes32"), ("deadline", "uint256")),
+    "SetPayGasMax": (("user", "address"), ("maxUsdRaw", "uint256"), ("deadline", "uint256")),
+    # Seed raise (seen 2026-12-12): no domain assigned in the bundle and no live call seen.
+    "SeedContribute": (("user", "address"), ("amount", "uint256"), ("nonce", "uint256"), ("deadline", "uint64")),
+    "SeedWithdraw": (("user", "address"), ("amount", "uint256"), ("nonce", "uint256"), ("deadline", "uint64")),
 }
 
 # The relayer's name for each intent type.
@@ -106,6 +155,7 @@ DOMAIN_FOR: dict[str, Domain] = {
     "Unstake": PAPER_STAKING_DOMAIN,
     "Claim": PAPER_STAKING_DOMAIN,
     "Distribute": PAPER_STAKING_DOMAIN,
+    "DistributeWithCap": PAPER_STAKING_DOMAIN,
     "CancelIntent": CANCELLATION_DOMAIN,
 }
 

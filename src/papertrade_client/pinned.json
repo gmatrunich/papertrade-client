@@ -14,15 +14,20 @@
       "openPositions",
       "operations",
       "paper",
+      "payGasEnabled",
+      "payGasMaxUsdRaw",
       "queueNodeCount",
       "queueRevision",
       "queued",
+      "recentNonces",
+      "rwaQueue",
+      "seedAccount",
       "sessionKeys",
       "walletRevision"
     ]
   },
   "bundle": {
-    "build_id": "b36edb7ee53b",
+    "build_id": "924406b198be",
     "deployment": {
       "addresses": {
         "depositProxyFactory": "0x1629b7d46bef6e13ff754174fc9f32dea309b38f",
@@ -63,6 +68,10 @@
       "paperStaking": [
         "PaperStaking",
         "1"
+      ],
+      "payGas": [
+        "PaperTrade Intent PayGas",
+        "1"
       ]
     }
   },
@@ -71,10 +80,10 @@
     "latest_contract_set": 2
   },
   "implementations": {
-    "batchExecutor": "0xd334f2fd8040e81dece418a10a17763764e0d1cc",
+    "batchExecutor": "0x9cc04a3a183b6219c13671dbb57b9703ddc97c0f",
     "depositProxyFactory": "0x8f22a73a23a2de0dbfdf6729f4d8c07dbdc69cf0",
-    "exchange": "0x4e2adafc40c734e9a8f96458b83ad62ad2b8a964",
-    "paperStaking": "0x5051436b7f103b195821b3c5678b0850529739b2",
+    "exchange": "0xf5c13cedd5088dffbe4c27dc87e864b8d6a8587d",
+    "paperStaking": "0xff6be317a7dc7ac8f6016b2ee9031f6109db339d",
     "paperToken": "0x433bd418ec92818a960585f4d5fae563e735bb4a",
     "sessionKeyManager": "0x0a2db5c7614b714fd9ec12b29bff3b4f4c545d82"
   },
@@ -84,7 +93,9 @@
       "accRewardPerShareRaw",
       "accountOiCapRaw",
       "exchange",
+      "gasCharge",
       "indexedThroughBlock",
+      "instrumentMeta",
       "instruments",
       "intakeControls",
       "maximumLeverage",
@@ -92,7 +103,10 @@
       "minimumOpenNotionalRaw",
       "minimumTradeSizeRaw",
       "offHours",
+      "payoutCurves",
+      "rwaPool",
       "schemaVersion",
+      "seedRaise",
       "tradingPaused",
       "winFeeRateRaw"
     ],
