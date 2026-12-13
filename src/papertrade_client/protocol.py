@@ -59,6 +59,12 @@ INTENT_TYPES: dict[str, tuple[Field, ...]] = {
     # Seen in live BatchExecutor calls on PaperStaking (2026-12-09); signed under the PaperStaking domain. Verified
     # for decoding and conformance only: the relayer's action name is unknown, so there is no entry in ACTIONS.
     "DistributeWithCap": (("user", "address"), ("maxLpAmount", "uint256"), ("nonce", "uint256"), ("deadline", "uint64")),
+    # Seen in live BatchExecutor calls on the Exchange (2026-12-13) and signed under the exchange domain: the user is
+    # recovered as signer and the relayer's intent id reproduces. Conformance only: the relayer's action names are
+    # unknown, so none of them is in ACTIONS and the client cannot submit them.
+    "SetPayGas": (("user", "address"), ("enabled", "bool"), ("nonce", "uint256"), ("deadline", "uint64")),
+    "SeedContribute": (("user", "address"), ("amount", "uint256"), ("nonce", "uint256"), ("deadline", "uint64")),
+    "SeedWithdraw": (("user", "address"), ("amount", "uint256"), ("nonce", "uint256"), ("deadline", "uint64")),
     "CancelIntent": (("user", "address"), ("intentId", "bytes32"), ("deadline", "uint256")),
 }
 
@@ -93,19 +99,10 @@ UNSUPPORTED_TYPES: dict[str, tuple[Field, ...]] = {
         ("nextExpiry", "uint64"),
         ("list", "bytes"),
     ),
-    "SetPayGas": (
-        ("user", "address"),
-        ("enabled", "bool"),
-        ("nonce", "uint256"),
-        ("deadline", "uint64"),
-    ),
     # Gas-payment settings, signed under the new "PaperTrade Intent PayGas" domain (no contract address in the
     # bundle, no live call seen).
     "PayGasIntent": (("user", "address"), ("intentId", "bytes32"), ("deadline", "uint256")),
     "SetPayGasMax": (("user", "address"), ("maxUsdRaw", "uint256"), ("deadline", "uint256")),
-    # Seed raise (seen 2026-12-12): no domain assigned in the bundle and no live call seen.
-    "SeedContribute": (("user", "address"), ("amount", "uint256"), ("nonce", "uint256"), ("deadline", "uint64")),
-    "SeedWithdraw": (("user", "address"), ("amount", "uint256"), ("nonce", "uint256"), ("deadline", "uint64")),
 }
 
 # The relayer's name for each intent type.
@@ -156,6 +153,9 @@ DOMAIN_FOR: dict[str, Domain] = {
     "Claim": PAPER_STAKING_DOMAIN,
     "Distribute": PAPER_STAKING_DOMAIN,
     "DistributeWithCap": PAPER_STAKING_DOMAIN,
+    "SetPayGas": EXCHANGE_DOMAIN,
+    "SeedContribute": EXCHANGE_DOMAIN,
+    "SeedWithdraw": EXCHANGE_DOMAIN,
     "CancelIntent": CANCELLATION_DOMAIN,
 }
 
