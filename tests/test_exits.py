@@ -209,3 +209,9 @@ def test_positions_outside_a_pair_ignore_the_pair_logic(engine):
     plans = {"0xaa": {"plan": {"stop_pct": None, "take_pct": None, "max_hold_s": None}, "created_at": NOW - 600}}
     eng, api, _, _ = engine(positions=held(), plans=plans)
     assert eng.tick() == [] and api.submitted == []
+
+
+def test_a_position_on_an_unsupported_instrument_does_not_stop_the_engine(engine):
+    foreign = position_tuple(position_id=2, instrument_id=2)
+    eng, api, _, _ = engine(positions=held(intent=None) + [foreign], mid=76_700.0)
+    assert [d["position_id"] for d in eng.tick()] == [1]  # the BTC position is still managed

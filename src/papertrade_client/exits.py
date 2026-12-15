@@ -76,6 +76,7 @@ class ExitEngine:
         self.trader, self.notifier, self.poll_s = trader, notifier, poll_s
         self.closing: dict[int, dict[str, Any]] = {}  # position_id -> {"intent_id", "at", "reason"}
         self.seen: set[int] = set()
+        self.unsupported_warned: set[int] = set()
 
     @property
     def live(self) -> bool:
@@ -134,7 +135,17 @@ class ExitEngine:
 
         due: list[dict[str, Any]] = []
         pairs: dict[int, dict[str, Any]] = {}  # position_id -> {"id", "legs"} of positions that belong to a hedge pair
+        supported = {m.instrument_id for m in deployment.MARKETS.values()}
         for p in account.open_positions:
+            if p.instrument_id not in supported:
+                # Not a market this client trades (e.g. a position opened in the web UI): no price source, so leave it alone
+                # rather than let it stop the engine from managing the BTC and ETH positions.
+                if p.position_id not in self.unsupported_warned:
+                    self.unsupported_warned.add(p.position_id)
+                    log.warning(
+                        "position %s is on instrument %s, which this client does not trade; not managed", p.position_id, p.instrument_id
+                    )
+                continue
             record = plans.get(p.intent_id or "")
             if record and record.get("pair"):
                 pairs[p.position_id] = record["pair"]

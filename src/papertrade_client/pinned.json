@@ -27,7 +27,7 @@
     ]
   },
   "bundle": {
-    "build_id": "f7c8d138d8d5",
+    "build_id": "ae03fb240243",
     "deployment": {
       "addresses": {
         "depositProxyFactory": "0x1629b7d46bef6e13ff754174fc9f32dea309b38f",
@@ -136,6 +136,19 @@
           "openable": true,
           "positionMultiplierRaw": "483979000000000000000",
           "priceScale": 100,
+          "rateMultiplierRaw": "15000000000000000000000",
+          "referenceNotionalRaw": "100000000000000000000000"
+        },
+        "SP500": {
+          "assetIndex": 110052,
+          "baseRateRaw": "100000000000000000",
+          "bustBufferRaw": "476041580087574",
+          "id": 2,
+          "maxLeverage": 1000,
+          "maxPositionNotionalRaw": "10000000000000000000000000",
+          "openable": true,
+          "positionMultiplierRaw": "814598000000000000000",
+          "priceScale": 1000,
           "rateMultiplierRaw": "15000000000000000000000",
           "referenceNotionalRaw": "100000000000000000000000"
         }
