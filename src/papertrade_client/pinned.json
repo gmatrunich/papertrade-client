@@ -27,7 +27,7 @@
     ]
   },
   "bundle": {
-    "build_id": "2a1af301dbe4",
+    "build_id": "9541f6e06236",
     "deployment": {
       "addresses": {
         "depositProxyFactory": "0x1629b7d46bef6e13ff754174fc9f32dea309b38f",
@@ -143,7 +143,7 @@
           "assetIndex": 110052,
           "baseRateRaw": "100000000000000000",
           "bustBufferRaw": "476041580087574",
-          "id": 4,
+          "id": 5,
           "maxLeverage": 1000,
           "maxPositionNotionalRaw": "10000000000000000000000000",
           "openable": true,
