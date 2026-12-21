@@ -27,7 +27,7 @@
     ]
   },
   "bundle": {
-    "build_id": "22bbe21986ba",
+    "build_id": "6332f7788d67",
     "deployment": {
       "addresses": {
         "depositProxyFactory": "0x1629b7d46bef6e13ff754174fc9f32dea309b38f",
@@ -82,7 +82,7 @@
   "implementations": {
     "batchExecutor": "0x9cc04a3a183b6219c13671dbb57b9703ddc97c0f",
     "depositProxyFactory": "0x8f22a73a23a2de0dbfdf6729f4d8c07dbdc69cf0",
-    "exchange": "0xf5c13cedd5088dffbe4c27dc87e864b8d6a8587d",
+    "exchange": "0xeaf02659f8cfef8919071bf6f01bb6fc8bde2b95",
     "paperStaking": "0xff6be317a7dc7ac8f6016b2ee9031f6109db339d",
     "paperToken": "0x433bd418ec92818a960585f4d5fae563e735bb4a",
     "sessionKeyManager": "0x0a2db5c7614b714fd9ec12b29bff3b4f4c545d82"
@@ -113,6 +113,19 @@
     "params": {
       "accountOiCapRaw": "10000000000000000000000000",
       "instruments": {
+        "ANT": {
+          "assetIndex": 110138,
+          "baseRateRaw": "100000000000000000",
+          "bustBufferRaw": "481304050180130",
+          "id": 7,
+          "maxLeverage": 1000,
+          "maxPositionNotionalRaw": "10000000000000000000000000",
+          "openable": true,
+          "positionMultiplierRaw": "483979000000000000000",
+          "priceScale": 10000,
+          "rateMultiplierRaw": "15000000000000000000000",
+          "referenceNotionalRaw": "100000000000000000000000"
+        },
         "BTC": {
           "assetIndex": 0,
           "baseRateRaw": "100000000000000000",
