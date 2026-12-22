@@ -103,6 +103,8 @@ UNSUPPORTED_TYPES: dict[str, tuple[Field, ...]] = {
     # bundle, no live call seen).
     "PayGasIntent": (("user", "address"), ("intentId", "bytes32"), ("deadline", "uint256")),
     "SetPayGasMax": (("user", "address"), ("maxUsdRaw", "uint256"), ("deadline", "uint256")),
+    # Appeared in the bundle on 2026-12-22 (build 4b4de14908ce), same shape as SetPayGasMax; no live call seen.
+    "SetPayGasEnabled": (("user", "address"), ("enabled", "bool"), ("deadline", "uint256")),
 }
 
 # The relayer's name for each intent type.
