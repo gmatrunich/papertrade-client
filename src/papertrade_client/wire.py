@@ -351,6 +351,7 @@ ACCOUNT_KEYS = frozenset(
         "payGasEnabled",  # pay-gas-in-USD settings, seen 2026-12-08; unused
         "payGasMaxUsdRaw",
         "rwaQueue",  # seen 2026-12-12 with the RWA pool; unused
+        "queues",  # seen 2026-12-23 next to the existing "queued"/"queueRevision"; shape not inspected, unused
         "seedAccount",  # seen 2026-12-12 with the seed raise; unused
         "recentNonces",  # {"session": ..., "paper": ...}: seen on empty accounts as nulls; semantics undocumented, so unused
     }
@@ -435,6 +436,7 @@ _SNAPSHOT_REQUIRED = ACCOUNT_KEYS - {
     "payGasEnabled",
     "payGasMaxUsdRaw",
     "rwaQueue",
+    "queues",
     "seedAccount",
 }
 
