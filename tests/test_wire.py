@@ -79,3 +79,25 @@ def test_snapshot_missing_field():
     del frame["funds"]
     with pytest.raises(wire.WireError, match="funds"):
         wire.parse_account_snapshot(frame)
+
+
+def test_snapshot_with_per_queue_fields():
+    """Live frame shape seen 2026-12-24: queued/consumableDebt/queueNodeCount moved into queues.{main,rwa}, funds lost the queued parts."""
+    frame = account_frame()
+    for key in ("queued", "consumableDebt", "queueNodeCount"):
+        frame.pop(key)
+    queue = {"queued": "7", "queueNodeCount": 0, "consumableDebt": "3", "reservedQueued": "0"}
+    frame["queues"] = {"main": queue, "rwa": {**queue, "queued": "99"}}
+    frame["funds"] = {"reservedBalance": "1", "availableBalance": "2"}
+    state = wire.parse_account_snapshot(frame)
+    assert (state.queued, state.consumable_debt) == (7, 3)
+    assert (state.funds.reserved_balance, state.funds.available_balance, state.funds.available_queued) == (1, 2, 0)
+    assert state.raw_state["queues"]["rwa"]["queued"] == "99"
+
+
+def test_snapshot_without_any_queue_fields_is_rejected():
+    frame = account_frame()
+    for key in ("queued", "consumableDebt"):
+        frame.pop(key)
+    with pytest.raises(wire.WireError, match="queues.main"):
+        wire.parse_account_snapshot(frame)
