@@ -27,6 +27,15 @@ def test_unknown_trading_keys_are_kept(trading_frame):
     assert wire.parse_trading_state(trading_frame).unknown_keys == {"somethingNew"}
 
 
+def test_snapshot_tolerates_recent_nonces():
+    frame = account_frame()
+    without = wire.parse_account_snapshot(frame)
+    frame["recentNonces"] = {"session": None, "paper": None}
+    with_nonces = wire.parse_account_snapshot(frame)
+    assert with_nonces.raw_state["recentNonces"] == {"session": None, "paper": None}
+    assert with_nonces.balance == without.balance
+
+
 def test_snapshot_and_patch():
     snapshot = wire.parse_account_snapshot(
         account_frame(positions=[position_tuple(1), position_tuple(2)], session_keys=[["0x" + "ab" * 20, "1800000000"]])
@@ -69,4 +78,26 @@ def test_snapshot_missing_field():
     frame = account_frame()
     del frame["funds"]
     with pytest.raises(wire.WireError, match="funds"):
+        wire.parse_account_snapshot(frame)
+
+
+def test_snapshot_with_per_queue_fields():
+    """Live frame shape seen 2026-12-24: queued/consumableDebt/queueNodeCount moved into queues.{main,rwa}, funds lost the queued parts."""
+    frame = account_frame()
+    for key in ("queued", "consumableDebt", "queueNodeCount"):
+        frame.pop(key)
+    queue = {"queued": "7", "queueNodeCount": 0, "consumableDebt": "3", "reservedQueued": "0"}
+    frame["queues"] = {"main": queue, "rwa": {**queue, "queued": "99"}}
+    frame["funds"] = {"reservedBalance": "1", "availableBalance": "2"}
+    state = wire.parse_account_snapshot(frame)
+    assert (state.queued, state.consumable_debt) == (7, 3)
+    assert (state.funds.reserved_balance, state.funds.available_balance, state.funds.available_queued) == (1, 2, 0)
+    assert state.raw_state["queues"]["rwa"]["queued"] == "99"
+
+
+def test_snapshot_without_any_queue_fields_is_rejected():
+    frame = account_frame()
+    for key in ("queued", "consumableDebt"):
+        frame.pop(key)
+    with pytest.raises(wire.WireError, match="queues.main"):
         wire.parse_account_snapshot(frame)

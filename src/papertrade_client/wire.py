@@ -153,6 +153,13 @@ TRADING_STATE_KEYS = frozenset(
         "maximumLeverage",
         "minimumLeverage",
         "accountOiCapRaw",
+        "gasCharge",  # {"overhead": 47500, "markupBps": 1000} on 2026-12-09; semantics undocumented, so unused
+        # Seen 2026-12-12 and unused. instrumentMeta/payoutCurves restate the curves the client already pins from the
+        # bundle (checked equal); rwaPool and seedRaise belong to the unreleased RWA pool and seed raise.
+        "instrumentMeta",
+        "payoutCurves",
+        "rwaPool",
+        "seedRaise",
     }
 )
 
@@ -308,7 +315,7 @@ class Funds:
     reserved_balance: int
     reserved_queued: int
     available_balance: int
-    available_queued: int
+    available_queued: int  # 0 since 2026-12-24: the live frame no longer carries the queued funds (see queues.*.reservedQueued)
 
 
 @dataclass(frozen=True)
@@ -341,6 +348,12 @@ ACCOUNT_KEYS = frozenset(
         "operations",
         "openPositions",
         "oiCaps",
+        "payGasEnabled",  # pay-gas-in-USD settings, seen 2026-12-08; unused
+        "payGasMaxUsdRaw",
+        "rwaQueue",  # seen 2026-12-12 with the RWA pool; unused
+        "queues",  # seen 2026-12-23 next to the existing "queued"/"queueRevision"; shape not inspected, unused
+        "seedAccount",  # seen 2026-12-12 with the seed raise; unused
+        "recentNonces",  # {"session": ..., "paper": ...}: seen on empty accounts as nulls; semantics undocumented, so unused
     }
 )
 
@@ -368,7 +381,13 @@ class AccountState:
 
 
 def _funds(value: Any) -> Funds:
-    return Funds(*(_uint(value[k], f"funds.{k}") for k in ("reservedBalance", "reservedQueued", "availableBalance", "availableQueued")))
+    # Until 2026-12-24 funds also had reservedQueued/availableQueued; the live frame now moved the queued part into `queues`.
+    return Funds(
+        reserved_balance=_uint(value["reservedBalance"], "funds.reservedBalance"),
+        reserved_queued=_uint(value.get("reservedQueued", 0), "funds.reservedQueued"),
+        available_balance=_uint(value["availableBalance"], "funds.availableBalance"),
+        available_queued=_uint(value.get("availableQueued", 0), "funds.availableQueued"),
+    )
 
 
 def _lifetime(value: Any) -> Lifetime:
@@ -406,6 +425,13 @@ def _state_fields(frame: dict[str, Any]) -> dict[str, Any]:
     for key, name in (("balance", "balance"), ("queued", "queued"), ("locked", "locked"), ("consumableDebt", "consumable_debt")):
         if key in frame:
             out[name] = _uint(frame[key], key)
+    # Since 2026-12-24 queued/consumableDebt live per queue in `queues` ({"main": {...}, "rwa": {...}}); only the main queue is read,
+    # the rwa queue stays in raw_state. A top-level key (older frames) wins if both are present.
+    main = (frame.get("queues") or {}).get("main")
+    if main is not None:
+        for key, name in (("queued", "queued"), ("consumableDebt", "consumable_debt")):
+            if key in main and name not in out:
+                out[name] = _uint(main[key], f"queues.main.{key}")
     if "funds" in frame:
         out["funds"] = _funds(frame["funds"])
     if "oiCaps" in frame:
@@ -413,13 +439,30 @@ def _state_fields(frame: dict[str, Any]) -> dict[str, Any]:
     return out
 
 
-_SNAPSHOT_REQUIRED = ACCOUNT_KEYS - {"walletRevision", "queueRevision", "queueNodeCount", "paper", "oiCaps"}
+_SNAPSHOT_REQUIRED = ACCOUNT_KEYS - {
+    "queued",  # moved into queues.main on 2026-12-24; parse_account_snapshot checks it below
+    "consumableDebt",
+    "walletRevision",
+    "queueRevision",
+    "queueNodeCount",
+    "paper",
+    "oiCaps",
+    "recentNonces",
+    "payGasEnabled",
+    "payGasMaxUsdRaw",
+    "rwaQueue",
+    "queues",
+    "seedAccount",
+}
 
 
 def parse_account_snapshot(frame: dict[str, Any]) -> AccountState:
     missing = _SNAPSHOT_REQUIRED - frame.keys()
     if missing:
         raise WireError(f"account snapshot is missing {sorted(missing)}")
+    fields = _state_fields(frame)
+    if "queued" not in fields or "consumable_debt" not in fields:
+        raise WireError("account snapshot has neither top-level queued/consumableDebt nor queues.main")
     return AccountState(
         address=_hex(frame["address"], "address"),
         account_revision=_uint(frame["accountRevision"], "accountRevision"),
@@ -427,7 +470,7 @@ def parse_account_snapshot(frame: dict[str, Any]) -> AccountState:
         open_positions=tuple(parse_position(p) for p in frame["openPositions"]),
         operations=tuple(parse_operation(o) for o in frame["operations"]),
         raw_state={k: v for k, v in frame.items() if k not in ("openPositions", "operations")},
-        **_state_fields(frame),  # type: ignore[arg-type]
+        **fields,  # type: ignore[arg-type]
     )
 
 

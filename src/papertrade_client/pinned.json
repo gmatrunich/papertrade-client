@@ -4,7 +4,6 @@
       "accountRevision",
       "address",
       "balance",
-      "consumableDebt",
       "funds",
       "indexedThroughBlock",
       "indexedThroughTimestamp",
@@ -14,15 +13,18 @@
       "openPositions",
       "operations",
       "paper",
-      "queueNodeCount",
+      "payGasEnabled",
+      "payGasMaxUsdRaw",
       "queueRevision",
-      "queued",
+      "queues",
+      "recentNonces",
+      "seedAccount",
       "sessionKeys",
       "walletRevision"
     ]
   },
   "bundle": {
-    "build_id": "b36edb7ee53b",
+    "build_id": "84ce95128ce7",
     "deployment": {
       "addresses": {
         "depositProxyFactory": "0x1629b7d46bef6e13ff754174fc9f32dea309b38f",
@@ -63,6 +65,10 @@
       "paperStaking": [
         "PaperStaking",
         "1"
+      ],
+      "payGas": [
+        "PaperTrade Intent PayGas",
+        "1"
       ]
     }
   },
@@ -71,10 +77,10 @@
     "latest_contract_set": 2
   },
   "implementations": {
-    "batchExecutor": "0xd334f2fd8040e81dece418a10a17763764e0d1cc",
+    "batchExecutor": "0x9cc04a3a183b6219c13671dbb57b9703ddc97c0f",
     "depositProxyFactory": "0x8f22a73a23a2de0dbfdf6729f4d8c07dbdc69cf0",
-    "exchange": "0x4e2adafc40c734e9a8f96458b83ad62ad2b8a964",
-    "paperStaking": "0x5051436b7f103b195821b3c5678b0850529739b2",
+    "exchange": "0xeaf02659f8cfef8919071bf6f01bb6fc8bde2b95",
+    "paperStaking": "0xff6be317a7dc7ac8f6016b2ee9031f6109db339d",
     "paperToken": "0x433bd418ec92818a960585f4d5fae563e735bb4a",
     "sessionKeyManager": "0x0a2db5c7614b714fd9ec12b29bff3b4f4c545d82"
   },
@@ -84,7 +90,9 @@
       "accRewardPerShareRaw",
       "accountOiCapRaw",
       "exchange",
+      "gasCharge",
       "indexedThroughBlock",
+      "instrumentMeta",
       "instruments",
       "intakeControls",
       "maximumLeverage",
@@ -92,13 +100,28 @@
       "minimumOpenNotionalRaw",
       "minimumTradeSizeRaw",
       "offHours",
+      "payoutCurves",
       "schemaVersion",
+      "seedRaise",
       "tradingPaused",
       "winFeeRateRaw"
     ],
     "params": {
       "accountOiCapRaw": "10000000000000000000000000",
       "instruments": {
+        "ANT": {
+          "assetIndex": 110138,
+          "baseRateRaw": "100000000000000000",
+          "bustBufferRaw": "481304050180130",
+          "id": 14,
+          "maxLeverage": 1000,
+          "maxPositionNotionalRaw": "10000000000000000000000000",
+          "openable": true,
+          "positionMultiplierRaw": "483979000000000000000",
+          "priceScale": 10000,
+          "rateMultiplierRaw": "15000000000000000000000",
+          "referenceNotionalRaw": "100000000000000000000000"
+        },
         "BTC": {
           "assetIndex": 0,
           "baseRateRaw": "100000000000000000",
@@ -122,6 +145,19 @@
           "openable": true,
           "positionMultiplierRaw": "483979000000000000000",
           "priceScale": 100,
+          "rateMultiplierRaw": "15000000000000000000000",
+          "referenceNotionalRaw": "100000000000000000000000"
+        },
+        "SP500": {
+          "assetIndex": 110052,
+          "baseRateRaw": "100000000000000000",
+          "bustBufferRaw": "476041580087574",
+          "id": 15,
+          "maxLeverage": 1000,
+          "maxPositionNotionalRaw": "10000000000000000000000000",
+          "openable": true,
+          "positionMultiplierRaw": "814598000000000000000",
+          "priceScale": 1000,
           "rateMultiplierRaw": "15000000000000000000000",
           "referenceNotionalRaw": "100000000000000000000000"
         }
