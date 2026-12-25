@@ -24,7 +24,7 @@
     ]
   },
   "bundle": {
-    "build_id": "3239e0484f8b",
+    "build_id": "84ce95128ce7",
     "deployment": {
       "addresses": {
         "depositProxyFactory": "0x1629b7d46bef6e13ff754174fc9f32dea309b38f",
@@ -113,7 +113,7 @@
           "assetIndex": 110138,
           "baseRateRaw": "100000000000000000",
           "bustBufferRaw": "481304050180130",
-          "id": 12,
+          "id": 14,
           "maxLeverage": 1000,
           "maxPositionNotionalRaw": "10000000000000000000000000",
           "openable": true,
@@ -152,7 +152,7 @@
           "assetIndex": 110052,
           "baseRateRaw": "100000000000000000",
           "bustBufferRaw": "476041580087574",
-          "id": 13,
+          "id": 15,
           "maxLeverage": 1000,
           "maxPositionNotionalRaw": "10000000000000000000000000",
           "openable": true,
